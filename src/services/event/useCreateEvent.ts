@@ -1,8 +1,15 @@
 import Axios from '../../config/Axios';
 import { API_ENDPOINTS } from '../../constants/apiEndpoint';
-import type { EventFormData } from '../../types/event';
 
-export const createEvent = async (eventData: EventFormData) => {
+interface CreateEventPayload {
+  name: string;
+  description: string;
+  start_time: string;
+  end_time: string;
+  category_id: string[];
+}
+
+export const createEvent = async (eventData: CreateEventPayload) => {
   try {
     const response = await Axios.post(API_ENDPOINTS.EVENT.CREATE, eventData);
     return response.data;

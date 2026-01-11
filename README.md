@@ -1,134 +1,70 @@
-# Event Management Application
+# Event Management System - Frontend
 
-A modern, responsive React.js application for creating, editing, and managing events with category filtering.
+A React application for managing events with category filtering and real-time validation.
 
-## Features
-
-- ✨ **Create Events**: Form with validation for creating new events
-- ✏️ **Edit Events**: Update existing event details
-- 🗑️ **Delete Events**: Remove events with confirmation
-- 🏷️ **Multi-Select Categories**: Choose multiple categories for each event
-- 🔍 **Filter by Category**: Filter events by one or more categories
-- 🔎 **Search Events**: Search events by name or description
-- 📱 **Responsive Design**: Works seamlessly on desktop, tablet, and mobile
-- ✅ **Form Validation**: React Hook Form with comprehensive validation
-- 💾 **Local Storage**: Events persist across browser sessions
-
-## Tech Stack
-
-- **React 19** with TypeScript
-- **React Router DOM** for navigation
-- **React Hook Form** for form validation
-- **Tailwind CSS** for styling
-- **Vite** for fast development and building
-
-## Getting Started
+## Steps to Run Locally
 
 ### Prerequisites
-
-- Node.js (v20.19.0 or higher recommended)
-- npm or yarn
+- Node.js (v20+ or v22+)
+- Backend server running on `http://localhost:3000`
 
 ### Installation
 
-1. Install dependencies:
 ```bash
 npm install
-```
-
-2. Start the development server:
-```bash
 npm run dev
 ```
 
-3. Open your browser and navigate to `http://localhost:5173`
+Application runs at `http://localhost:5173`
 
-## Usage
+## Focus Areas
 
-### Creating an Event
+- **Event CRUD Operations** - Create, read, update, delete with form validation
+- **Category Management** - Multi-select filtering
+- **Real-time Overlap Detection** - Debounced API calls to check time conflicts
+- **Data Transformation** - Backend (snake_case) to frontend (camelCase) conversion
+- **Server-side Pagination** - 10 events per page
 
-1. Click the "Create Event" button on the home page
-2. Fill in the event details:
-   - **Event Name**: Required, minimum 3 characters
-   - **Description**: Required, minimum 10 characters
-   - **Start Time**: Required, date and time picker
-   - **End Time**: Required, must be after start time
-   - **Categories**: Required, select at least one category
-3. Click "Create Event" to save
+## Trade-offs
 
-### Editing an Event
+1. **Direct API Functions** - Simplified over custom hooks for clarity
+2. **Tailwind CSS** - Rapid development over custom CSS
+3. **Inline Transformations** - Faster development, some code duplication
 
-1. Click the "Edit" button on any event card
-2. Update the event details
-3. Click "Update Event" to save changes
+## Weaknesses & Improvements
 
-### Deleting an Event
+**Current Issues:**
+- Basic error handling
+- Some `any` types in transformations
+- Repeated transformation logic
+- No caching (refetches after mutations)
 
-1. Click the "Delete" button on any event card
-2. Confirm the deletion in the popup dialog
+**With More Time:**
+- React Query for caching
+- Centralized transformation service
+- Comprehensive TypeScript types
+- Unit/integration tests
+- Better accessibility
 
-### Filtering Events
+## Time Spent
 
-1. Use the search bar to search by event name or description
-2. Click on category tags to filter by specific categories
-3. Click "Clear filters" to reset all filters
+Approximately **6-8 hours**
 
-## Project Structure
+## Libraries Used
 
-```
-src/
-├── components/
-│   ├── Button.tsx          # Reusable button component
-│   ├── MultiSelect.tsx     # Multi-select dropdown for categories
-│   ├── input.tsx           # Input component
-│   └── textarea.tsx        # Textarea component
-├── pages/
-│   ├── EventForm.tsx       # Create/Edit event form
-│   └── EventList.tsx       # Event listing with filters
-├── types/
-│   └── event.ts            # TypeScript interfaces
-├── hooks/
-│   └── useAxios.ts         # Custom axios hooks
-├── config/
-│   └── Axios.ts            # Axios configuration
-├── App.tsx                 # Main app component with routing
-└── main.tsx                # App entry point
-```
+- **React 18** - UI library
+- **TypeScript** - Type safety
+- **Vite** - Build tool
+- **React Router DOM** - Routing
+- **React Hook Form** - Form management
+- **Axios** - HTTP client
+- **Tailwind CSS v4** - Styling
 
-## Available Scripts
+## UI/UX Approach
 
-- `npm run dev` - Start development server
-- `npm run build` - Build for production
-- `npm run preview` - Preview production build
-- `npm run lint` - Run ESLint
-
-## Form Validation Rules
-
-- **Event Name**: Required, minimum 3 characters
-- **Description**: Required, minimum 10 characters
-- **Start Time**: Required, must be a valid date/time
-- **End Time**: Required, must be after start time
-- **Categories**: Required, at least one category must be selected
-
-## Categories
-
-The application includes the following predefined categories:
-- Conference
-- Workshop
-- Seminar
-- Webinar
-- Meetup
-- Training
-- Networking
-- Social
-
-## Browser Support
-
-- Chrome (latest)
-- Firefox (latest)
-- Safari (latest)
-- Edge (latest)
-
-## License
-
-MIT
+- **Green color scheme** - Modern, action-oriented
+- **Card-based layout** - Clear event separation
+- **Loading states** - Visual feedback
+- **Responsive design** - Mobile-first
+- **Inline validation** - Immediate error feedback
+- **Non-blocking warnings** - Overlap detection without blocking submission

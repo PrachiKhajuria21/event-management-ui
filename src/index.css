@@ -15,3 +15,10 @@ body {
   width: 100%;
   min-height: 100vh;
 }
+
+/* Placeholder styling - light gray */
+input::placeholder,
+textarea::placeholder {
+  color: #d1d5db; /* gray-300 */
+  opacity: 1;
+}

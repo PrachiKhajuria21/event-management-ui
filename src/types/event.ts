@@ -1,11 +1,11 @@
 // Backend response format (snake_case)
 export interface EventBackend {
-  _id: string;
+  id: string;
   name: string;
   description: string;
   start_time: string;
   end_time: string;
-  category_id: Array<{ _id: string; name: string }>;
+  category_id: Array<{ id: string; name: string }>;
 }
 
 // Frontend format (camelCase)
@@ -22,28 +22,28 @@ export interface Event {
 export interface EventFormData {
   name: string;
   description: string;
-  start_time: string;
-  end_time: string;
+  startTime: string;
+  endTime: string;
   categories: string[];
 }
 
 // Helper function to transform backend data to frontend format
 export const transformEventFromBackend = (backendEvent: EventBackend): Event => {
   return {
-    id: backendEvent._id,
+    id: backendEvent.id,
     name: backendEvent.name,
     description: backendEvent.description,
     startTime: backendEvent.start_time,
     endTime: backendEvent.end_time,
-    categories: backendEvent.category_id.map(cat => cat._id),
+    categories: backendEvent.category_id.map(cat => cat.id),
   };
 };
 
 // Helper function to transform form data to backend format
 export const transformEventToBackend = (formData: Omit<Event, 'id'>): Omit<EventFormData, 'name' | 'description'> => {
   return {
-    start_time: formData.startTime,
-    end_time: formData.endTime,
-    category_id: formData.categories,
+    startTime: formData.startTime,
+    endTime: formData.endTime,
+    categories: formData.categories,
   };
 };
