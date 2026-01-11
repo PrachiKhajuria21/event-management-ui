@@ -36,7 +36,7 @@ const EventForm: React.FC = () => {
     },
   });
 
-  // Watch start and end time for overlap checking
+  // Watch start and end time for overlap checkingg
   const startTime = watch('startTime');
   const endTime = watch('endTime');
 
