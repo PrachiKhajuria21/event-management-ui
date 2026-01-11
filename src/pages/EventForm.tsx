@@ -18,6 +18,7 @@ const EventForm: React.FC = () => {
   const [isCheckingOverlap, setIsCheckingOverlap] = useState(false);
   const [backendErrors, setBackendErrors] = useState<string[]>([]);
 
+  console.log("IIDDD",id)
   const {
     register,
     handleSubmit,
@@ -170,7 +171,7 @@ const EventForm: React.FC = () => {
           setBackendErrors(response.errors);
         }
       }
-    } catch (error) {
+    } catch (error: any) {
       console.error('Error saving event:', error);
       
       if (error.response && error.response.data) {
