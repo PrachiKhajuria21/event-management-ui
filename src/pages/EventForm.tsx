@@ -147,7 +147,6 @@ const EventForm: React.FC = () => {
     setBackendErrors([]);
 
     try {
-      // Transform form data (camelCase) to backend format (snake_case)
       const backendData = {
         name: data.name,
         description: data.description,
@@ -171,7 +170,7 @@ const EventForm: React.FC = () => {
           setBackendErrors(response.errors);
         }
       }
-    } catch (error: any) {
+    } catch (error) {
       console.error('Error saving event:', error);
       
       if (error.response && error.response.data) {

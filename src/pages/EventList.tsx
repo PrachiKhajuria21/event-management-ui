@@ -11,12 +11,10 @@ const EventList: React.FC = () => {
   const [events, setEvents] = useState<Event[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
-  const [searchQuery, setSearchQuery] = useState('');
   const [isLoading, setIsLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalEvents, setTotalEvents] = useState(0);
 
-  // Load categories on mount
   useEffect(() => {
     let isMounted = true;
 
@@ -42,7 +40,6 @@ const EventList: React.FC = () => {
     };
   }, []);
 
-  // Load events when page changes
   useEffect(() => {
     let isMounted = true;
 
@@ -130,16 +127,12 @@ const EventList: React.FC = () => {
   };
 
   const filteredEvents = events.filter((event) => {
-    const matchesSearch = event.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      event.description.toLowerCase().includes(searchQuery.toLowerCase());
-
-    const matchesCategory = selectedCategories.length === 0 ||
+        const matchesCategory = selectedCategories.length === 0 ||
       event.categories.some((cat) => selectedCategories.includes(cat));
 
-    return matchesSearch && matchesCategory;
+    return  matchesCategory;
   });
 
-  // Calculate total pages from backend total
   const eventsPerPage = 10; // Backend is using LIMIT 10
   const totalPages = Math.ceil(totalEvents / eventsPerPage);
 
@@ -149,7 +142,6 @@ const EventList: React.FC = () => {
     try {
       const date = new Date(dateString);
 
-      // Check if date is valid
       if (isNaN(date.getTime())) {
         console.error('Invalid date string:', dateString);
         return 'Invalid Date';
