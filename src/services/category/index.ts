@@ -1,0 +1,1 @@
+export { getAllCategories } from './useGetAllCategories';
